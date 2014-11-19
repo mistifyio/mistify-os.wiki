@@ -15,4 +15,5 @@ The purpose of this section of the mistifyio/docs is to list known dependencies 
 + gawk
 + g++
 + texinfo
++ pv
 
