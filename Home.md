@@ -16,4 +16,9 @@ The purpose of this section of the mistifyio/docs is to list known dependencies 
 + g++
 + texinfo
 + pv
++ autoconf
++ gperf
++ flex
++ libtool
++ ncurses-dev
 
