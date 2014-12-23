@@ -21,4 +21,5 @@ The purpose of this section of the mistifyio/docs is to list known dependencies 
 + flex
 + libtool
 + ncurses-dev
++ subversion
 
