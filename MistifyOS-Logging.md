@@ -47,6 +47,16 @@ A basic Log Receiver setup will comprise of a MistifyOS node which is configured
 
 Basic storage of received logs will be done through simple text files in a directory structure that is centered around the node hostname. rsyslog can be programmed to automatically create any required directories and files through the use of its RainerScript templates, so manual intervention when adding new nodes is kept to minimum, if any at all.
 
+An example `rsyslog.conf` template directive to do this is:
+
+`
+#####################################################
+# Log everything to a per host daily logfile        #
+#####################################################
+$template DailyPerHostLogs,"/mistify/logs/%$YEAR%/%$MONTH%/%$DAY%/%HOSTNAME%/messages.log"
+*.* -?DailyPerHostLogs
+`
+
 The ability to configure more advanced storage mechanisms should be provided for, as MistifyOS Cluster users may wish to use ElasticSearch or Hadoop clusters to further process or store logs. These specific items, however, will have to be provided for and managed external to the MistifyOS Cluster.
 
 ## Log rotation
