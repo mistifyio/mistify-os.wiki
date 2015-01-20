@@ -49,13 +49,14 @@ Basic storage of received logs will be done through simple text files in a direc
 
 An example `rsyslog.conf` template directive to do this is:
 
-`
-#####################################################
-# Log everything to a per host daily logfile        #
-#####################################################
-$template DailyPerHostLogs,"/mistify/logs/%$YEAR%/%$MONTH%/%$DAY%/%HOSTNAME%/messages.log"
-*.* -?DailyPerHostLogs
-`
+
+    #####################################################
+    # Log everything to a per host daily logfile        #
+    #####################################################
+    $template DailyPerHostLogs,"/mistify/logs/%$YEAR%/%$MONTH%/%$DAY%/%HOSTNAME%/messages.log"
+    *.* -?DailyPerHostLogs
+
+A separate cron job may run daily to remove log files older than _N_ days.
 
 The ability to configure more advanced storage mechanisms should be provided for, as MistifyOS Cluster users may wish to use ElasticSearch or Hadoop clusters to further process or store logs. These specific items, however, will have to be provided for and managed external to the MistifyOS Cluster.
 
