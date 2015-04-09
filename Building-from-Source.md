@@ -1,6 +1,6 @@
 # Overview
 
-The build system of MistifyOS is based on a combination of the [Buildroot](http://buildroot.uclibc.org/) Linux system creation software and a compilation environment provided by (Crosstool-NG)[http://crosstool-ng.org/].
+The build system of MistifyOS is based on a combination of the [Buildroot](http://buildroot.uclibc.org/) Linux system creation software and a compilation environment provided by [Crosstool-NG](http://crosstool-ng.org/).
 
 Using the Buildroot frameworks, we assemble a complete MistifyOS OS image from the source code of all its components, and provide the result in various formats - Initrd, ISO image, EXT2 image and so-on. 
 
