@@ -39,4 +39,15 @@ The following Ubuntu 14.04 packages are required to operate the MistifyOS Buildr
 
 At this point, the `buildmistify` script will begin cloning the various supporting sub-components (Crosstool-NG, the MistifyOS Buildroot fork, Go-lang), setting up the Buildroot environment, and begin the long compilation processes involved in generating an operating environment from scratch.
 
-If the Crosstool-NG environment has not yet been compiled, `buildmistify` will do that. Any subsequent runs of `buildmistify` will reuse the compilation environment - it is meant to be "compile once, use many". 
+If the Crosstool-NG environment has not yet been compiled, `buildmistify` will do that. Any subsequent runs of `buildmistify` will reuse the Crosstool-NG environment - it is meant to be "compile once, use many". 
+
+# Build products
+
+By default, the result of a successful Buildroot run will produce two files:
+
+* A netbootable kernel
+* A compressed MistifyOS Initrd (the OS image itself)
+
+The path to these files will be given at the completion of a Buildroot run.
+
+Buildroot can be configured to also produce ISO-9660, EXT2, and other image formats.
