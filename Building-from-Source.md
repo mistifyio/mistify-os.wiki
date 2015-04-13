@@ -6,12 +6,30 @@ Using the Buildroot frameworks, we assemble a complete MistifyOS OS image from t
 
 # Requirements for building MistifyOS
 
-To compile MistifyOS from source, the Buildroot-based environment requires the following to be installed. We recommend that a Ubuntu 14-04 environment be used.
+To compile MistifyOS from source, the Buildroot-based environment requires the following to be installed. We recommend that a Ubuntu 14.04 environment be used.
 
-* List of host OS tool requirements
-* List of host OS tool requirements
-* List of host OS tool requirements
-* List of host OS tool requirements
+# OS Build Dependencies
+
+The following Ubuntu 14.04 packages are required to operate the MistifyOS Buildroot environment:
+
+* `openssh-server`
+* `git`
+* `make`
+* `gcc`
+* `unzip`
+* `bc`
+* `mercurial`
+* `gawk`
+* `g++`
+* `texinfo`
+* `pv`
+* `autoconf`
+* `gperf`
+* `flex`
+* `libtool`
+* `ncurses-dev`
+* `subversion`
+* `bison`
 
 # Initiating a MistifyOS build
 
@@ -22,4 +40,3 @@ To compile MistifyOS from source, the Buildroot-based environment requires the f
 At this point, the `buildmistify` script will begin cloning the various supporting sub-components (Crosstool-NG, the MistifyOS Buildroot fork, Go-lang), setting up the Buildroot environment, and begin the long compilation processes involved in generating an operating environment from scratch.
 
 If the Crosstool-NG environment has not yet been compiled, `buildmistify` will do that. Any subsequent runs of `buildmistify` will reuse the compilation environment - it is meant to be "compile once, use many". 
-
