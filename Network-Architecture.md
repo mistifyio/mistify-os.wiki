@@ -79,7 +79,7 @@ The format of a `.netdev` file is documented is documented in the [systemd-netde
 
 Adding a `.netdev` file to a already-running system involves emplacing the file, and then executing the following command:
 
-`systemctl restart network.service`
+`systemctl restart systemd-networkd`
 
 ### Wiring it all together
 
