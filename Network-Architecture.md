@@ -47,10 +47,10 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 **Physical Ethernet**
 Setup is accomplished by a basic `ethernet.network` file in `/etc/systemd/network` with contents similar to:
 
-`
+```
 [Match]
 Name=en*
-`
+```
 
 **tap Interfaces**
 Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `tap` interface is given its own configuration NetDev file under `/etc/systemd/network`. The name of the `tap` interface is arbitrary, for example:
