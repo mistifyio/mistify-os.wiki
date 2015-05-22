@@ -39,8 +39,38 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 
 ### systemd Involvement
 
-systemd still has a role in MistifyOS+OVS. It is required in two ways:
+`systemd` still has a role in MistifyOS+OVS. It is required in two ways:
 
 1. Setting up all physical ethernet devices on boot
 2. Setting up all virtual network devices, such as `tap`, `tun`, IP tunneling, and `bond` devices.
 
+**Physical Ethernet**
+Setup is accomplished by a basic `ethernet.network` file in `/etc/systemd/network` with contents similar to:
+
+`
+[Match]
+Name=en*
+`
+
+**`tap` Interfaces**
+Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `tap` interface is given its own configuration NetDev file under `/etc/systemd/network`. The name of the `tap` interface is arbitrary, for example:
+
+`
+-rw-r--r-- 1 root root 44 May 21 21:39 custAvlan420.netdev
+-rw-r--r-- 1 root root 44 May 22 14:22 custBvlan666.netdev
+-rw-rw-r-- 1 root root 17 May 21 18:01 ethernet.network
+`
+
+Contents are very simple:
+
+`
+[root@44454c4c-3900-1039-8046-b8c04f593132 network]# cat custAvlan420.netdev 
+[NetDev]
+Name=custAvlan420
+Kind=tap
+
+[Tap]
+
+`
+
+The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page.
