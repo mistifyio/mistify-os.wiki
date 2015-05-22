@@ -27,13 +27,13 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 
 1. This will initialize the OVS management bridge with the name of `mistify0`. The name can be arbitrary.
 
-`ovs-vsctl add-br mistify0`
+    `ovs-vsctl add-br mistify0`
 
 2. Now we add a physical device to the bridge, thereby availing it to the physical network.
 
-`ovs-vsctl add-port mistify0 eno2`
+    `ovs-vsctl add-port mistify0 eno2`
 
-**Important Note:** Any interfaces joined to the OVS bridge must be otherwise unused or unmanaged by software external to OVS. 
+    **Important Note:** Any interfaces joined to the OVS bridge must be otherwise unused or unmanaged by software external to OVS. 
 
 3. Removing ports and the bridge itself can be done by using the `del-port` and `del-br` subcommands.
 
@@ -41,6 +41,6 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 
 systemd still has a role in MistifyOS+OVS. It is required in two ways:
 
-1. Plumbing all physical ethernet devices on boot
-2. Plumbing all virtual network devices, such as `tap`, `tun`, IP tunneling, and `bond` devices.
+1. Setting up all physical ethernet devices on boot
+2. Setting up all virtual network devices, such as `tap`, `tun`, IP tunneling, and `bond` devices.
 
