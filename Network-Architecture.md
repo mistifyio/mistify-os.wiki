@@ -26,14 +26,10 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 ### Creating a OVS bridge
 
 1. This will initialize the OVS management bridge with the name of `mistify0`. The name can be arbitrary.
-```
-ovs-vsctl add-br mistify0
-``
+`ovs-vsctl add-br mistify0`
 
 2. Now we add a physical device to the bridge, thereby availing it to the physical network.
-```
-ovs-vsctl add-port mistify0 eno2
-```
+`ovs-vsctl add-port mistify0 eno2`
 
 **Important Note:** Any interfaces joined to the OVS bridge must be otherwise unused or unmanaged by software external to OVS. 
 
