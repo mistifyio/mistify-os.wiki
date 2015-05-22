@@ -19,7 +19,7 @@ Eventually, Mistify (via OVS) should support additional types of network virtual
 
 # MistifyOS+OVS Implementation
 
-At a basic level, all physical network interfaces (`eth`/`eno) and virtual devices (`tap`) are managed by `systemd-networkd`, the network management portion of `systemd`. The bridge or bond device which OVS uses to glue these together is *only* managed by OVS itself. OVS cannot use a pre-existing bridge or bond.
+At a basic level, all physical network interfaces (`eth`/`eno`) and virtual devices (`tap`) are managed by `systemd-networkd`, the network management portion of `systemd`. The bridge or bond device which OVS uses to glue these together is *only* managed by OVS itself. OVS cannot use a pre-existing bridge or bond.
 
 All OVS manipulation is done via the `ovs-vsctl` command. This client interacts with the `ovs-vswitchd` daemon, which in turn programs the `openvswitch.ko` kernel module and general Linux network components to set up packet routing within the kernel.
 
