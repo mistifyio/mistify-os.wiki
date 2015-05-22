@@ -6,9 +6,9 @@ An OVS instance can operate and be managed singularly on a given host, or join i
 
 # Basic OVS Architecture
 
-Administratively, OVS is centered around a OVS-created "bridge" interface. This bridge (or, optionally, a OVS-created LACP bond of two or more ethernet interfaces) is what connects the hypervisor's physical ethernet interface(s) to the virtual `tap`-type interfaces which in turn are consumed by the guests.
+Administratively, OVS is centered around a OVS-created "bridge" interface. This bridge (or, optionally, a OVS-created LACP bond of two or more ethernet interfaces) is what connects the hypervisor's physical ethernet interface(s) to the virtual TAP-type interfaces which in turn are consumed by the guests.
 
-In a basic VLAN-style setup, OVS is told which VLAN IDs contained in packets coming in on the physical interfaces to route to a specific `tap` interface. In this way, a guest can be isolated into its own broadcast domain in the same way one would use VLANs on a physical host. See Figure 1.
+In a basic VLAN-style setup, OVS is told which VLAN IDs contained in packets coming in on the physical interfaces to route to a specific TAP interface. In this way, a guest can be isolated into its own broadcast domain in the same way one would use VLANs on a physical host. See Figure 1.
 
 ![Figure A](http://i.imgur.com/Rq3V32P.png)
 Figure A
@@ -42,7 +42,7 @@ All OVS manipulation is done via the `ovs-vsctl` command. This client interacts 
 `systemd` still has a role in MistifyOS+OVS. It is required in two ways:
 
 1. Setting up all physical ethernet devices on boot
-2. Setting up all virtual network devices, such as `tap`, `tun`, IP tunneling, and `bond` devices.
+2. Setting up all virtual network devices, such as TAP, TUN, IP tunneling, and `bond` devices.
 
 **Physical Ethernet**
 
@@ -53,9 +53,9 @@ Setup is accomplished by a basic `ethernet.network` file in `/etc/systemd/networ
 Name=en*
 ```
 
-**tap Interfaces**
+**TAP Interfaces**
 
-Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `tap` interface is given its own configuration NetDev file under `/etc/systemd/network`. The name of the `tap` interface is arbitrary, for example:
+Each guest (KVM, Docker) gets its own TAP type interface to listen use. Each TAP interface is given its own configuration NetDev file under `/etc/systemd/network`. The name of the TAP interface is arbitrary, for example:
 
 ```
 -rw-r--r-- 1 root root 44 May 21 21:39 custAvlan420.netdev
@@ -63,7 +63,7 @@ Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `
 -rw-rw-r-- 1 root root 17 May 21 18:01 ethernet.network
 ```
 
-Contents are very simple:
+Contents of the netdev files are very simple:
 
 ```
 [root@44454c4c network]# cat custAvlan420.netdev 
@@ -75,11 +75,11 @@ Kind=tap
 
 ```
 
-The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page. Specific options for `tap` interfaces are available. The only ones which may be of interest to us are the `User` and `Group` parameters, to set the UID/GID of `/dev` device for that interface.
+The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page. Specific options for TAP interfaces are available. The only ones which may be of interest to us are the `User` and `Group` parameters, to set the UID/GID of `/dev` device for that interface.
 
 ### Wiring it all together
 
-Bringing a `tap` interface into the OVS bridge is done in a similar way as joining a physical interface to it, only we specify the VLAN ID we wish a specific `tap` interface to receive and send packets. Using our above examples, we would do the following:
+Bringing a TAP interface into the OVS bridge is done in a similar way as joining a physical interface to it, only we specify the VLAN ID we wish a specific TAP interface to receive and send packets. Using our above examples, we would do the following:
 
 `ovs-vsctl add-port mistify0 custAvlan420 tag=420`
 
