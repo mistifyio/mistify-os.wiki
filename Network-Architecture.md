@@ -75,4 +75,29 @@ Kind=tap
 
 ```
 
-The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page.
+The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page. Specific options for `tap` interfaces are available. The only ones which may be of interest to us are the `User` and `Group` parameters, to set the UID/GID of `/dev` device for that interface.
+
+### Wiring it all together
+
+Bringing a `tap` interface into the OVS bridge is done in a similar way as joining a physical interface to it, only we specify the VLAN ID we wish a specific `tap` interface to receive and send packets. Using our above examples, we would do the following:
+
+`ovs-vsctl add-port mistify0 custAvlan420 tag=420`
+
+This assigns TAP interface `custAvlan420` to the bridge, and the bridge will pass packets which have the VLAN ID of 420 to it. The KVM or Docker guest is then initialized and given `custAvlan420` to bind to.
+
+In the end, we have a basic bridge setup as such:
+
+```
+[root@44454c4c ~]# ovs-vsctl show
+e91ef24b-be8b-43a0-afe1-29f88ca6ae4e
+    Bridge "mistify0"
+        Port "eno3"
+            Interface "eno3"
+        Port "mistify0"
+            Interface "mistify0"
+                type: internal
+        Port "custAvlan420"
+            tag: 420
+            Interface "custAvlan420"
+    ovs_version: "2.3.90"
+```
