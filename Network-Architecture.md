@@ -105,3 +105,10 @@ e91ef24b-be8b-43a0-afe1-29f88ca6ae4e
             Interface "custAvlan420"
     ovs_version: "2.3.90"
 ```
+
+### Programming Resources
+
+There does not appear to be an official Golang library for OVS, however it does appear that someone has taken a stab at this:
+
+https://github.com/socketplane/libovsdb
+
