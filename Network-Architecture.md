@@ -66,7 +66,7 @@ Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `
 Contents are very simple:
 
 ```
-[root@44454c4c-3900-1039-8046-b8c04f593132 network]# cat custAvlan420.netdev 
+[root@44454c4c network]# cat custAvlan420.netdev 
 [NetDev]
 Name=custAvlan420
 Kind=tap
