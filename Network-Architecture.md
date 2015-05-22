@@ -52,7 +52,7 @@ Setup is accomplished by a basic `ethernet.network` file in `/etc/systemd/networ
 Name=en*
 `
 
-**`tap` Interfaces**
+**tap Interfaces**
 Each guest (KVM, Docker) gets its own `tap` type interface to listen use. Each `tap` interface is given its own configuration NetDev file under `/etc/systemd/network`. The name of the `tap` interface is arbitrary, for example:
 
 ```
