@@ -77,6 +77,10 @@ Kind=tap
 
 The format of a `.netdev` file is documented is documented in the [systemd-netdev](http://www.freedesktop.org/software/systemd/man/systemd.netdev.html) man page. Specific options for TAP interfaces are available. The only ones which may be of interest to us are the `User` and `Group` parameters, to set the UID/GID of `/dev` device for that interface.
 
+Adding a `.netdev` file to a already-running system involves emplacing the file, and then executing the following command:
+
+`systemctl restart network.service`
+
 ### Wiring it all together
 
 Bringing a TAP interface into the OVS bridge is done in a similar way as joining a physical interface to it, only we specify the VLAN ID we wish a specific TAP interface to receive and send packets. Using our above examples, we would do the following:
