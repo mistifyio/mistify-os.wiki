@@ -12,24 +12,26 @@ To compile MistifyOS from source, the Buildroot-based environment requires the f
 
 The following Ubuntu 14.04 packages are required to operate the MistifyOS Buildroot environment:
 
-* `openssh-server`
-* `git`
-* `make`
-* `gcc`
-* `unzip`
-* `bc`
-* `mercurial`
-* `gawk`
-* `g++`
-* `texinfo`
-* `pv`
 * `autoconf`
-* `gperf`
-* `flex`
-* `libtool`
-* `ncurses-dev`
-* `subversion`
+* `bc`
 * `bison`
+* `flex`
+* `g++`
+* `gawk`
+* `gcc`
+* `git`
+* `gperf`
+* `libtool`
+* `make`
+* `mercurial`
+* `ncurses-dev`
+* `openssh-server`
+* `pv`
+* `subversion`
+* `texinfo`
+* `unzip`
+* `xz-utils`
+
 
 # Initiating a MistifyOS build
 
