@@ -7,7 +7,6 @@ MistifyOS is a Linux-based Operating Environment which combines many of today's 
 * Centralized agent-based control
 * [ZFS on Linux](http://zfsonlinux.org) for all persistent data storage
 * [KVM](http://www.linux-kvm.org/) and [Docker](https://www.docker.com/) virtualization
-* [KTap](http://ktap.org/) dynamic tracing in the hypervisor
 
 ## Release Information
 - [20141121](20141121-Release)
